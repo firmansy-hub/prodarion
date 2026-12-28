@@ -2,7 +2,7 @@
 
 Prodarion helps teams turn a business problem into reviewed requirements and a sequence of engineering sessions. The proposed next step is to test the six existing skills against realistic decisions before adding six more.
 
-**Status** — v1.0.0 is the current baseline. All later versions, skill names, and completion criteria below are proposals. Release dates and implementation scope remain open.
+**Status** — v1.0.1 adds Claude Code marketplace packaging to the v1.0.0 baseline. Native installation remains to be verified. All later versions, skill names, and completion criteria below are proposals. Release dates and implementation scope remain open.
 
 ## Development roadmap
 

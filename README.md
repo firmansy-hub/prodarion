@@ -2,13 +2,17 @@
 
 **From Vision to Execution.**
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
+![Version](https://img.shields.io/badge/version-1.0.1-blue)
 
 ![Prodarion logo](assets/logo.svg)
 
 Prodarion is a modular, platform-agnostic AI Product Management Framework for managing product discovery, business requirements, product requirements, requirement reviews, and engineering handover.
 
 It transforms business ideas into structured, validated, and actionable product development plans. Manual use does not require a specific API, agent framework, or subscription. Skill instructions are written in English, while generated outputs follow the user's preferred language.
+
+## Install in Claude Code
+
+Add `https://github.com/firmansy-hub/prodarion` in **Add marketplace**, select **Sync**, then install **prodarion** from **prodarion-marketplace**. See the [setup guide](docs/platform-setup.md#claude-code) for commands and a read-only check.
 
 ## Quick Start
 
@@ -30,7 +34,7 @@ It transforms business ideas into structured, validated, and actionable product 
 
 - **AI agent workspaces with filesystem access:** Open the complete repository, explicitly reference skill paths, and preserve relative paths.
 - **Chat assistants without filesystem access:** Upload or paste the selected `SKILL.md`, shared standards, templates, and project knowledge base. Request document outputs, save them manually, and update the knowledge base after each conversation. Automatic skill dispatch requires platform support.
-- **Platforms with native skill loaders:** Adapt the frontmatter and packaging to the platform's requirements. Each skill references shared resources in the repository root; do not import an individual skill folder without its dependencies. Automatic installation and native compatibility have not been verified.
+- **Other platforms with native skill loaders:** Adapt the frontmatter and packaging to the platform's requirements. Each skill references shared resources in the repository root; do not import an individual skill folder without its dependencies. Automatic installation and native compatibility have not been verified.
 - **Platforms without multi-agent capabilities:** Execute skills sequentially. The orchestrator provides workflow instructions rather than an executable runtime.
 
 ## Skill Catalog

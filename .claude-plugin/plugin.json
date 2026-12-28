@@ -1,0 +1,9 @@
+{
+  "name": "prodarion",
+  "version": "1.0.1",
+  "description": "Turn product briefs into business requirements, product specifications, reviews, and coding sessions.",
+  "author": { "name": "firmansy-hub" },
+  "homepage": "https://github.com/firmansy-hub/prodarion",
+  "repository": "https://github.com/firmansy-hub/prodarion",
+  "keywords": ["product-management", "business-analysis", "brd", "prd", "product-discovery", "coding-plan"]
+}

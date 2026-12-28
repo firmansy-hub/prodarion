@@ -1,0 +1,11 @@
+{
+  "name": "prodarion-marketplace",
+  "owner": { "name": "firmansy-hub" },
+  "plugins": [
+    {
+      "name": "prodarion",
+      "source": "./",
+      "description": "Six product management skills for discovery, requirements, review, and engineering handover."
+    }
+  ]
+}
