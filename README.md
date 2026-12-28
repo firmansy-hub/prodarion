@@ -6,60 +6,72 @@
 
 ![Prodarion logo](assets/logo.svg)
 
-A modular, platform-agnostic AI Product Management Framework.
-Paket modular, platform-agnostic untuk mengelola discovery, business requirements, product requirements, review, dan engineering handover. Tidak membutuhkan API, framework agent, atau langganan tertentu untuk penggunaan manual. Instruksi skill berbahasa Inggris; hasil mengikuti bahasa pengguna.
+Prodarion is a modular, platform-agnostic AI Product Management Framework for managing product discovery, business requirements, product requirements, requirement reviews, and engineering handover.
 
-## Quick start
-1. Extract ZIP. Buka root repository ini dalam AI coding workspace atau unggah file yang relevan ke AI assistant.
-2. Salin `projects/_template` menjadi `projects/nama-proyek`. Isi project-context dan state; catat brief dalam source-register. Jangan memasukkan kredensial atau data pasien.
-3. Instruksikan AI membaca `skills/prodarion-core/SKILL.md` dan file shared yang dirujuk. Berikan project path, target pekerjaan dan sumber.
-4. Review dokumen yang dihasilkan; jawab pertanyaan blocking. Setujui setiap revisi secara eksplisit sebelum melanjutkan tahap approval.
-5. Untuk coding, jalankan satu session file per conversation. Pastikan prerequisite dan hasil test sesi sebelumnya terverifikasi.
+It transforms business ideas into structured, validated, and actionable product development plans. Manual use does not require a specific API, agent framework, or subscription. Skill instructions are written in English, while generated outputs follow the user's preferred language.
 
-## Contoh prompt
+## Quick Start
+
+1. Extract the ZIP archive. Open the repository root in your AI coding workspace, or upload the relevant files to your AI assistant.
+2. Copy `projects/_template` to `projects/your-project-name`. Complete the project context and state files, and record your brief in the source register. Do not include credentials or patient data.
+3. Instruct the AI to read `skills/prodarion-core/SKILL.md` and the referenced shared resources. Provide the project path, objectives, and source materials.
+4. Review the generated documents and resolve blocking questions. Explicitly approve each revision before proceeding through the relevant approval gate.
+5. For development, execute one coding session file per conversation. Verify prerequisites and the previous session's test results before proceeding.
+
+## Example Prompts
+
 > Read skills/prodarion-core/SKILL.md and referenced standards. Work on projects/dental-clinic. Use my brief as SRC-001. Start with Business Understanding, then draft BRD. Do not invent business rules. Stop before approval; show gaps and next questions. Write outputs to project artifacts.
 
 > Read skills/prodarion-prd/SKILL.md and required shared standards. Use the current approved BRD for projects/dental-clinic. Create PRD with atomic FR/NFR, acceptance criteria, trace registry and review handoff.
 
 > Read skills/prodarion-build/SKILL.md. Create one self-contained coding-session file per dependency-ordered session using only the approved current PRD. Do not code; flag blockers.
 
-## Cara penggunaan lintas platform
-- Workspace AI agent yang mendukung file: buka root lengkap, gunakan skill path secara eksplisit dan pertahankan relative path.
-- Chat assistant tanpa filesystem: unggah/paste SKILL.md yang dipilih, shared standards, template, dan KB proyek. Minta hasil sebagai dokumen dan simpan sendiri; perbarui KB setiap percakapan. Tidak ada dispatch otomatis tanpa kemampuan platform.
-- Platform dengan native skill loader: adaptasi frontmatter dan bundling sesuai platform. Setiap skill merujuk shared resource di root; jangan mengimpor satu folder saja tanpa dependensi. Tidak ada instalasi otomatis atau klaim kompatibilitas native yang sudah diuji.
-- Platform tanpa multi-agent: jalankan skill secara berurutan. Orchestrator adalah instruksi workflow, bukan runtime executable.
+## Cross-Platform Usage
 
-## Skill catalog
-| Skill | Fungsi | Output utama |
+- **AI agent workspaces with filesystem access:** Open the complete repository, explicitly reference skill paths, and preserve relative paths.
+- **Chat assistants without filesystem access:** Upload or paste the selected `SKILL.md`, shared standards, templates, and project knowledge base. Request document outputs, save them manually, and update the knowledge base after each conversation. Automatic skill dispatch requires platform support.
+- **Platforms with native skill loaders:** Adapt the frontmatter and packaging to the platform's requirements. Each skill references shared resources in the repository root; do not import an individual skill folder without its dependencies. Automatic installation and native compatibility have not been verified.
+- **Platforms without multi-agent capabilities:** Execute skills sequentially. The orchestrator provides workflow instructions rather than an executable runtime.
+
+## Skill Catalog
+
+| Skill | Purpose | Primary Output |
 |---|---|---|
-| prodarion-core | Routing, state, approvals | Handover, state |
-| prodarion-discover | Discovery | Business understanding |
-| prodarion-brd | Business requirements | BRD |
-| prodarion-prd | Product behavior | PRD, FR/NFR/AC |
-| prodarion-verify | Quality gate | Review verdict |
-| prodarion-build | Engineering handoff | Plan + session files |
+| `prodarion-core` | Workflow routing, project state, and approvals | Handover and project state |
+| `prodarion-discover` | Business understanding and product discovery | Business understanding document |
+| `prodarion-brd` | Business requirement engineering | BRD |
+| `prodarion-prd` | Product behavior and requirement specification | PRD, FR/NFR, and acceptance criteria |
+| `prodarion-verify` | Requirement review and quality gates | Review verdict |
+| `prodarion-build` | Development planning and engineering handover | Coding plan and session files |
 
-## Folder structure
-- skills/: enam SKILL.md (entry point orchestrator).
-- shared/standards/: operating, traceability dan quality gates.
-- shared/templates/: tujuh template output.
-- workflows/: new product, new feature, change request.
-- projects/_template/: knowledge base untuk proyek baru.
-- examples/clinic-booking/: data sintetis, contoh dokumen dan trace registry.
-- tests/: skenario evaluasi manual dan test suite mekanis.
-- scripts/: validator Python 3 standard library.
+## Repository Structure
 
-## Validasi
-Dari root repository:
+- `skills/`: Six `SKILL.md` files, including the master orchestrator entry point.
+- `shared/standards/`: Operating standards, traceability rules, and quality gates.
+- `shared/templates/`: Seven output templates.
+- `workflows/`: New product, new feature, and change request workflows.
+- `projects/_template/`: Knowledge base template for new projects.
+- `examples/clinic-booking/`: Synthetic data, example documents, and a trace registry.
+- `tests/`: Manual evaluation scenarios and automated structural tests.
+- `scripts/`: Validator using the Python 3 standard library.
+
+## Validation
+
+Run the following commands from the repository root:
+
 ```sh
 python3 scripts/validate.py --registry examples/clinic-booking/trace-registry.json
 python3 -m unittest discover -s tests -v
 ```
-Untuk proyek sendiri, gunakan path trace-registry.json proyek tersebut. Validator tidak mengevaluasi kebenaran bisnis, keamanan sistem, atau persetujuan; review manusia dan semantic review oleh skill tetap wajib.
-Contoh sintetis menggunakan persetujuan fiktif untuk mendemonstrasikan format saja; bukan otorisasi proyek asli.
 
-## Project documentation
-See [brand](BRAND.md), [roadmap](ROADMAP.md), [contributing](CONTRIBUTING.md), [security](SECURITY.md), [release notes](CHANGELOG.md), and [platform setup](docs/platform-setup.md).
+For your own project, use the path to its `trace-registry.json` file. The validator does not assess business correctness, system security, or approval validity. Human review and semantic review by the relevant skill remain mandatory.
 
-## License status
-No public license has been selected. See [licensing decision](LICENSE-DECISION.md) before publishing or accepting contributions.
+The synthetic example uses fictional approvals solely to demonstrate the expected format. These approvals do not constitute authorization for a real project.
+
+## Project Documentation
+
+See the [brand guidelines](BRAND.md), [product roadmap](ROADMAP.md), [contribution guidelines](CONTRIBUTING.md), [security guidelines](SECURITY.md), [release notes](CHANGELOG.md), and [platform setup guide](docs/platform-setup.md).
+
+## License Status
+
+No public license has been selected. See the [licensing decision](LICENSE-DECISION.md) before publishing or accepting contributions.
