@@ -1,0 +1,2 @@
+# Illustrative BRD review — fictional
+Target BRD v1.0; business understanding v1.0 and SRC-001/002. Check objective-to-BR coverage, slot concurrency invariant, cancellation authorization and audit fields. Main and exception outcomes present. Baseline unknown and no unsupported latency target. Illustrative verdict PASS for limited example scope; independent semantic evaluation not performed. Fictional approval recorded separately as DEC-001.

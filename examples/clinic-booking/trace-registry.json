@@ -1,0 +1,127 @@
+{
+  "project_id": "clinic-booking",
+  "stage": "plan",
+  "objectives": [
+    {
+      "id": "OBJ-001",
+      "title": "Prevent duplicates",
+      "status": "active"
+    },
+    {
+      "id": "OBJ-002",
+      "title": "Authorized cancellation and audit",
+      "status": "active"
+    }
+  ],
+  "business_requirements": [
+    {
+      "id": "BR-001",
+      "title": "Unique booking",
+      "status": "active",
+      "upstream_ids": [
+        "OBJ-001"
+      ]
+    },
+    {
+      "id": "BR-002",
+      "title": "Authorized cancellation",
+      "status": "active",
+      "upstream_ids": [
+        "OBJ-002"
+      ]
+    },
+    {
+      "id": "BR-003",
+      "title": "Audit",
+      "status": "active",
+      "upstream_ids": [
+        "OBJ-002"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "FR-001",
+      "title": "Atomic booking",
+      "status": "active",
+      "upstream_ids": [
+        "BR-001"
+      ]
+    },
+    {
+      "id": "FR-002",
+      "title": "Cancel and release",
+      "status": "active",
+      "upstream_ids": [
+        "BR-002"
+      ]
+    },
+    {
+      "id": "NFR-001",
+      "title": "Audit completeness",
+      "status": "active",
+      "upstream_ids": [
+        "BR-003"
+      ]
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-001",
+      "title": "Concurrent booking",
+      "status": "active",
+      "upstream_ids": [
+        "FR-001"
+      ]
+    },
+    {
+      "id": "AC-002",
+      "title": "Authorized cancel",
+      "status": "active",
+      "upstream_ids": [
+        "FR-002"
+      ]
+    },
+    {
+      "id": "AC-003",
+      "title": "Unauthorized cancel",
+      "status": "active",
+      "upstream_ids": [
+        "FR-002"
+      ]
+    },
+    {
+      "id": "AC-004",
+      "title": "Audit fields",
+      "status": "active",
+      "upstream_ids": [
+        "NFR-001"
+      ]
+    }
+  ],
+  "sessions": [
+    {
+      "id": "SESSION-001",
+      "title": "Reservation",
+      "status": "active",
+      "upstream_ids": [
+        "AC-001",
+        "AC-004"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "SESSION-002",
+      "title": "Cancellation",
+      "status": "active",
+      "upstream_ids": [
+        "AC-002",
+        "AC-003",
+        "AC-004"
+      ],
+      "depends_on": [
+        "SESSION-001"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# Platform setup
+Open the entire repository in a file-aware assistant (e.g. Claude Code or Codex). Ask it to read skills/prodarion-core/SKILL.md and linked standards, then specify the project path and desired deliverable. For chat-only assistants, provide the relevant files manually. Native skill discovery paths differ by platform; this repository does not install native adapters. Keep shared resources accessible. For coding, use one approved session file per conversation.

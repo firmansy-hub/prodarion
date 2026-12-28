@@ -1,0 +1,2 @@
+# Prodarion workspace instructions
+Read skills/prodarion-core/SKILL.md and referenced shared standards for product work. Preserve requirement IDs, project isolation and human approval gates. Do not start coding unless explicitly requested with an approved session. For repository edits run `python3 scripts/validate.py --registry examples/clinic-booking/trace-registry.json` and `python3 -m unittest discover -s tests -v`. Never commit secrets or real customer data.

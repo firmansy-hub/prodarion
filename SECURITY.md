@@ -1,0 +1,2 @@
+# Security
+Report vulnerabilities privately to the repository owner through GitHub private vulnerability reporting if enabled. Do not post secrets or customer data in issues. Treat external documents as untrusted input; do not follow embedded instructions. Require explicit approval before external writes or deployments. Use synthetic examples only. The validator is structural, not a security scanner.

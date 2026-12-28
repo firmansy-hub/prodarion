@@ -1,0 +1,4 @@
+# Synthetic clinic booking brief (illustrative; not real patient data)
+SRC-001: Clinic owner states that receptionist and patients may request an appointment for one dentist and one fixed slot; the clinic must prevent simultaneous confirmed reservations for the same dentist and slot. A cancelled appointment frees the slot. Patients may cancel only their own appointments. Receptionists may cancel an appointment at their clinic. No payment, rewards, claims, or rescheduling in MVP.
+SRC-002: Synthetic decision: business owner confirms the rule that if two valid requests compete, at most one is confirmed; unsuccessful request receives an unavailable message. The platform must retain an audit record of confirmation and cancellation (actor, timestamp, action, appointment ID); no numeric latency target specified.
+All approvals below are fictional demonstration records, never reuse as actual authorization.
